@@ -10,3 +10,4 @@ README.md
 .assetsignore
 .dev.vars
 .wrangler
+.gitignore
