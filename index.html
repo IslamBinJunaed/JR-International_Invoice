@@ -11,15 +11,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JR Invoice">
 <meta name="application-name" content="JR Invoice">
-<meta name="theme-color" content="#1F1B1A">
+<meta name="theme-color" content="#17171A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --rose:#B07A64; --rose-dk:#8E5C48; --rose-lt:#E9CFC3; --rose-bg:#FBF4F0;
-    --ink:#1E1C1B; --muted:#6F6662; --line:#EADBD3; --paper:#FFFFFF; --app:#F3ECE8;
-    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    --sans:'Jost', 'Segoe UI', Roboto, Arial, sans-serif;
+    --rose:#C8102E; --rose-dk:#A00D24; --rose-lt:#F4C7CE; --rose-bg:#F7F7F8;
+    --accent:#C8102E; --ok:#0B8A44; --warn:#D97706;
+    --ink:#111111; --ink2:#374151; --muted:#6B7280; --faint:#9CA3AF; --line:#E5E7EB; --soft:#F6F6F7; --paper:#FFFFFF; --app:#ECECEE;
+    --serif:'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+    --sans:'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--app);color:var(--ink);font-family:var(--sans);font-size:14px}
@@ -27,8 +28,8 @@
 
   /* ---------- App layout ---------- */
   .app{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
-  .panel{position:sticky;top:0;height:100vh;overflow-y:auto;background:#1F1B1A;color:#F4ECE8;padding:20px 18px 40px}
-  .panel h1{font-family:var(--serif);font-size:24px;margin:0 0 2px;letter-spacing:.5px}
+  .panel{position:sticky;top:0;height:100vh;overflow-y:auto;background:#17171A;color:#F4ECE8;padding:20px 18px 40px}
+  .panel h1{font-family:var(--sans);font-size:20px;font-weight:700;margin:0 0 2px;letter-spacing:-.2px}
   .panel .sub{font-size:12px;color:#BFAFA8;margin:0 0 18px}
   .group{border-top:1px solid #3A3230;padding:14px 0 6px}
   .group h3{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-lt);margin:0 0 10px;font-weight:500}
@@ -38,7 +39,7 @@
   .panel input:focus,.panel select:focus{border-color:var(--rose)}
   .btn{border:1px solid #4A403D;background:#2B2524;color:#F4ECE8;border-radius:8px;padding:8px 12px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
   .btn:hover{border-color:var(--rose);background:#352D2B}
-  .btn.primary{background:linear-gradient(135deg,#C99581,#A26C57);border-color:transparent;color:#fff;font-weight:500;width:100%;padding:12px;font-size:15px}
+  .btn.primary{background:linear-gradient(135deg,#D7263D,#A00D24);border-color:transparent;color:#fff;font-weight:500;width:100%;padding:12px;font-size:15px}
   .btn.primary:hover{filter:brightness(1.07)}
   .btn.sm{padding:6px 10px;font-size:12px}
   .btn.danger:hover{border-color:#d0574f;color:#ffb3ad}
@@ -54,140 +55,161 @@
   .switch i::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}
   .switch input:checked+i{background:var(--rose)}
   .switch input:checked+i::after{left:20px}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .sync{display:flex;align-items:center;gap:8px;background:#222226;border:1px solid #2F2F35;border-radius:8px;padding:7px 8px 7px 10px;margin-bottom:8px;font-size:12px}
+  .sync #syncTxt{flex:1;line-height:1.3}
+  .sync .dot{width:8px;height:8px;border-radius:50%;background:#6B7280;flex:none}
+  .sync.ok .dot{background:#34D399}.sync.busy .dot{background:#FBBF24}.sync.warn .dot{background:#FF6B7D}
+  .login{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .login input{width:100%;background:#2B2524;border:1px solid #433A37;border-radius:8px;padding:8px 10px;color:#F4ECE8;outline:none}
+  .login input:focus{border-color:var(--rose)}
+  #folderSeg button.on{background:var(--rose);color:#fff}
+  .recs{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+  .rec{display:grid;grid-template-columns:1fr auto;gap:2px 8px;background:#222226;border:1px solid #2F2F35;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12px}
+  .rec:hover{border-color:var(--rose)}
+  .rec.cur{border-color:var(--rose);background:#2A1E22}
+  .rec .no{font-weight:600;color:#fff}
+  .rec .amt{text-align:right;font-weight:600}
+  .rec .cl{color:#A9A9B3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rec .st{text-align:right;font-size:10px;font-weight:700;letter-spacing:.5px}
+  .rec .acts{grid-column:1/-1;display:none;gap:6px;margin-top:4px}
+  .rec:hover .acts,.rec.cur .acts{display:flex}
+  .rec .acts button{flex:1;border:1px solid #3A3A42;background:#18181B;color:#ddd;border-radius:6px;padding:4px;font-size:11px;cursor:pointer}
+  .rec .acts button.del-r:hover{border-color:#E04A5F;color:#FFB3BE}
+  .recs .empty{font-size:12px;color:#8A8A94;padding:8px 2px}
   .hint{font-size:11px;color:#9E8F89;margin:2px 0 8px;line-height:1.4}
   .file-btn{position:relative;overflow:hidden}
   .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
   .stage{padding:28px 24px 60px;display:flex;justify-content:center;overflow-x:auto}
 
-  /* ---------- Invoice sheet ---------- */
-  .sheet{width:210mm;min-height:297mm;background:var(--paper);box-shadow:0 10px 40px rgba(80,50,40,.15);border-radius:4px;padding:13mm 14mm 11mm;position:relative;display:flex;flex-direction:column;overflow:hidden}
-  .sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1E1C1B 0 30%,var(--rose) 30% 100%)}
-  .f{width:100%;border:1px dashed transparent;background:transparent;border-radius:4px;padding:2px 5px;outline:none;transition:.12s;resize:none;overflow:hidden;display:block;line-height:1.45}
+  /* ---------- Invoice sheet (clean) ---------- */
+  .sheet{width:210mm;min-height:297mm;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.08);border-radius:6px;padding:14mm 15mm 10mm;position:relative;display:flex;flex-direction:column;overflow:hidden;font-variant-numeric:tabular-nums;color:var(--ink);font-size:12.5px;line-height:1.45}
+  .sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+  .f{width:100%;border:1px dashed transparent;background:transparent;border-radius:4px;padding:1px 4px;outline:none;transition:.12s;resize:none;overflow:hidden;display:block;line-height:1.45;font-variant-numeric:tabular-nums}
   .f:hover{border-color:var(--line)}
-  .f:focus{border-color:var(--rose);background:#FFFCFA}
-  .f::placeholder{color:#C2B4AE}
+  .f:focus{border-color:var(--accent);background:#FFFBFB}
+  .f::placeholder{color:#C4C7CD}
   input[type=number].f{-moz-appearance:textfield}
   input[type=number].f::-webkit-outer-spin-button,input[type=number].f::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .lab{font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:0 0 5px 4px}
 
-  .head{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-  .brand{display:flex;gap:14px;align-items:flex-start}
-  .logo{width:118px;height:92px;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .logo img,.logo svg{width:100%;height:100%;object-fit:contain}
-  .co-name{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.5px;padding:0 5px;color:var(--ink)}
-  .co-tag{font-family:var(--serif);font-style:italic;font-size:13px;font-weight:600;color:var(--rose-dk);letter-spacing:0;line-height:1.25}
-  .co-svc{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-  .co-line{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
-  .co-line svg{width:13px;height:13px;flex:none;color:var(--rose);margin-left:4px}
-  .co-line .f{padding:1px 4px}
-  .socials{display:flex;gap:8px;margin:6px 0 0 5px;flex-wrap:wrap}
-  .socials a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11px;color:var(--ink)}
-  .socials a span.ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
-  .socials a span.ic svg{width:12px;height:12px}
+  /* header */
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .logo{width:150px;height:84px;flex:none;display:flex;align-items:center;justify-content:flex-start}
+  .logo img,.logo svg{max-width:100%;max-height:100%;object-fit:contain}
+  .title-box{text-align:right;min-width:0}
+  .kicker{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--accent);margin-bottom:2px}
+  .inv-title{font-size:30px;font-weight:800;letter-spacing:-.5px;text-align:right;line-height:1.1;padding:0 4px;text-transform:uppercase}
+  .inv-no{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px}
+  .inv-no .f{width:auto;text-align:right;font-size:13px;font-weight:600;color:var(--ink2);field-sizing:content;min-width:60px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.8px;color:#fff;white-space:nowrap}
+
+  /* parties */
+  .parties{display:grid;grid-template-columns:1.2fr 1fr 0.95fr;gap:22px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .from .co-name{font-size:13.5px;font-weight:700}
+  .from .co-tag{font-size:11px;color:var(--accent);font-weight:600;line-height:1.35;margin-bottom:3px}
+  .from .co-svc{font-size:10.5px;color:var(--muted)}
+  .from .f,.client .f{font-size:12px;color:var(--ink2)}
+  .client .client-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .tax{font-size:12px;color:var(--ink2);padding:1px 4px}
+  .dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+  .dl .k{font-size:11.5px;color:var(--muted);padding-left:4px;white-space:nowrap}
+  .dl .f{font-size:12px;font-weight:600;text-align:right}
+  .dl textarea.f{font-weight:500}
+  .dl .auto{font-size:12px;font-weight:600;text-align:right;padding:1px 4px}
+
+  /* amount due banner */
+  .due{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:6px;padding:12px 16px}
+  .due .dl2{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .due .amt{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.15;white-space:nowrap}
+  .due .sub{font-size:12px;color:var(--ink2);text-align:right}
+  .due .sub b{color:var(--ink)}
+  .due.paid{border-left-color:var(--ok)}
+  .due.partial{border-left-color:var(--warn)}
+
+  /* cargo facts */
+  .kpis{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr;margin-top:10px;border:1px solid var(--line);border-radius:6px}
+  .kpi{padding:8px 10px;min-width:0;border-left:1px solid var(--line)}
+  .kpi:first-child{border-left:0}
+  .kpi .lb{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:600;padding-left:4px}
+  .kpi .f{font-size:13px;font-weight:700;padding:1px 4px}
+  .kpi .v{font-size:13px;font-weight:700;padding:1px 4px;white-space:nowrap}
+  .kpi .range{display:flex;align-items:center;gap:2px}
+  .kpi .range .f{min-width:0;flex:1}
+  .kpi .range span{color:var(--faint);font-weight:600}
+
+  /* items */
+  .items-wrap{margin-top:18px}
+  table.items{width:100%;border-collapse:collapse}
+  table.items thead th{font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 6px 7px;border-bottom:1.5px solid var(--ink)}
+  table.items th.r,table.items td.r{text-align:right}
+  table.items td{padding:5px 2px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
+  table.items td.idx{color:var(--faint);width:28px;text-align:left;padding:7px 6px 0}
+  table.items td.amt{font-weight:600;padding:7px 6px 0;white-space:nowrap}
+  table.items .num{text-align:right}
+  table.items .desc{font-weight:500;color:var(--ink)}
+  .c-qty{width:66px}.c-price{width:110px}.c-amt{width:120px}.c-del{width:30px}.c-wt{width:92px;white-space:nowrap}
+  .del{border:0;background:transparent;color:#C4C7CD;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px}
+  .del:hover{color:var(--accent);background:#FDECEE}
+  .add-item{margin-top:8px;border:1px dashed #C9CDD3;background:#fff;color:var(--ink2);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:500;font-size:12px}
+  .add-item:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* summary */
+  .summary{display:grid;grid-template-columns:1fr 0.92fr;gap:32px;margin-top:16px;position:relative}
+  .summary.has-stamp{margin-bottom:70px}
+  .totals{width:100%;border-collapse:collapse}
+  .totals td{padding:4px 4px;font-size:12.5px}
+  .totals td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+  .totals .lbl{color:var(--muted)}
+  .inline-in{display:inline-flex;align-items:center;gap:2px;margin-left:4px;color:var(--muted)}
+  .inline-in input{width:58px;text-align:right;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:#fff;outline:none}
+  .inline-in input:focus{border-color:var(--accent)}
+  .inline-in select{border:1px solid var(--line);border-radius:4px;padding:1px 2px;background:#fff;outline:none}
+  .totals tr.grand td{border-top:1.5px solid var(--ink);padding-top:8px;font-size:14px;font-weight:800;color:var(--ink)}
+  .totals tr.bal td{font-weight:800;font-size:14px;color:var(--accent);border-top:1px solid var(--line);padding-top:6px}
+  .words{font-size:11px;color:var(--muted);font-style:italic;margin-top:6px;text-align:right;padding-right:4px}
+
+  .pay h4,.terms h4{font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:0 0 5px 4px}
+  .pay-grid{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
+  .pay-grid .k{color:var(--muted);padding-left:4px;white-space:nowrap;font-size:11.5px}
+  .pay-grid .f{font-size:12px;font-weight:600}
+  .mfs{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .mfs .m{flex:1 1 30%;min-width:100px;background:var(--soft);border-radius:6px;padding:4px 6px}
+  .mfs .m b{display:block;font-size:9.5px;letter-spacing:.6px;padding-left:4px;text-transform:uppercase}
+  .mfs .m .f{font-size:12px;font-weight:600}
+  .b-bkash{color:#E2136E}.b-nagad{color:#EC1C24}.b-rocket{color:#8C3494}
+  .terms{margin-top:12px}
+  .terms .f{font-size:11px;color:var(--muted);line-height:1.5}
+
+  /* footer */
+  .spacer{flex:1;min-height:10px}
+  .foot{display:grid;grid-template-columns:1fr 0.92fr;gap:32px;align-items:end;margin-top:14px}
+  .thanks{font-size:15px;font-weight:700;color:var(--ink)}
+  .foot textarea.f{font-size:11.5px;color:var(--muted)}
+  .sign{position:relative;text-align:center;min-height:120px;padding-bottom:6px;display:flex;flex-direction:column;justify-content:flex-end}
+  .sign .sig-img{max-height:56px;max-width:180px;margin:0 auto -4px;display:block;position:relative;z-index:2}
+  .sign .line{border-top:1px solid var(--ink);margin:4px 24px 3px}
+  .sign .f{text-align:center;font-size:12px}
+  .sign .sig-name{font-weight:700}
+  .sign .sig-role{color:var(--muted);font-size:11px}
+  .seal{position:absolute;width:108px;height:108px;left:50%;bottom:-6px;transform:translateX(-50%) rotate(-12deg);mix-blend-mode:multiply;z-index:3;pointer-events:none}
+  .seal img,.seal svg{width:100%;height:100%;object-fit:contain}
+  .bottom-bar{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--faint);gap:10px;flex-wrap:wrap}
+  .socials{display:flex;gap:12px;flex-wrap:wrap}
+  .socials a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:10.5px;color:var(--ink2)}
+  .socials a span.ic{width:15px;height:15px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+  .socials a span.ic svg{width:10px;height:10px}
   .ic-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
   .ic-fb{background:#1877F2}
 
-  .title-box{text-align:right}
-  .inv-title{font-family:var(--serif);font-size:44px;font-weight:600;letter-spacing:8px;text-align:right;color:var(--ink);line-height:1;padding-right:0}
-  .meta{margin-top:10px;width:100%;border-collapse:collapse}
-  .meta td{padding:2px 0;font-size:12.5px}
-  .meta td:first-child{color:var(--muted);text-align:right;padding-right:8px;white-space:nowrap;width:45%}
-  .meta .f{text-align:right;font-weight:500}
-  .pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#fff}
-
-  .divider{height:1px;background:linear-gradient(90deg,var(--rose),var(--rose-lt) 60%,transparent);margin:16px 0 14px}
-  .parties{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
-  .cap{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-dk);font-weight:600;margin:0 0 4px 5px}
-  .client-name{font-size:16px;font-weight:600}
-  .client .f{font-size:12.5px}
-  .ship-box{background:var(--rose-bg);border-radius:10px;padding:10px 12px}
-  .ship-box .f{font-size:12.5px}
-
-  /* Items */
-  .items-wrap{margin-top:16px}
-  table.items{width:100%;border-collapse:collapse}
-  table.items thead th{background:var(--ink);color:#fff;font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:9px 8px;text-align:left}
-  table.items thead th:first-child{border-radius:6px 0 0 6px}
-  table.items thead th.last{border-radius:0 6px 6px 0}
-  table.items th.r,table.items td.r{text-align:right}
-  table.items td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
-  table.items tbody tr:nth-child(even) td{background:#FDFAF8}
-  table.items td.idx{color:var(--muted);width:34px;text-align:center;padding-top:9px}
-  table.items td.amt{font-weight:600;padding-top:9px;padding-right:8px;white-space:nowrap}
-  table.items .num{text-align:right}
-  .c-qty{width:70px}.c-price{width:120px}.c-amt{width:130px}.c-del{width:34px}
-  .del{border:0;background:transparent;color:#C2B4AE;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px}
-  .del:hover{color:#C0262D;background:#FBEAEA}
-  .add-item{margin-top:8px;border:1px dashed var(--rose);background:var(--rose-bg);color:var(--rose-dk);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500}
-  .add-item:hover{background:#F6E6DE}
-
-  /* Summary */
-  .summary{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:16px;position:relative}
-  .summary.has-stamp{margin-bottom:88px}
-  .totals{width:100%;border-collapse:collapse}
-  .totals td{padding:5px 6px;font-size:13px}
-  .totals td:last-child{text-align:right;font-weight:500;white-space:nowrap}
-  .totals .lbl{color:var(--muted)}
-  .inline-in{display:inline-flex;align-items:center;gap:2px;margin-left:4px}
-  .inline-in input{width:64px;text-align:right;border:1px solid var(--line);border-radius:5px;padding:2px 5px;background:#fff;outline:none}
-  .inline-in input:focus{border-color:var(--rose)}
-  .inline-in select{border:1px solid var(--line);border-radius:5px;padding:2px 2px;background:#fff;outline:none}
-  .totals tr.grand td{background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:10px 8px}
-  .totals tr.grand td:first-child{border-radius:6px 0 0 6px;letter-spacing:1.5px;font-size:12px}
-  .totals tr.grand td:last-child{border-radius:0 6px 6px 0;color:var(--rose-lt);font-size:17px}
-  .totals tr.bal td{border-top:1px solid var(--line);font-weight:700;color:var(--rose-dk);font-size:14px}
-  .words{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:6px;padding-left:6px}
-
-  .pay h4,.terms h4{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-dk);margin:0 0 6px 5px;font-weight:600}
-  .pay-grid{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-size:12px;align-items:center}
-  .pay-grid .k{color:var(--muted);padding-left:5px;white-space:nowrap}
-  .pay-grid .f{font-size:12px;padding:1px 4px}
-  .mfs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .mfs .m{flex:1 1 30%;min-width:110px;border:1px solid var(--line);border-radius:8px;padding:5px 6px}
-  .mfs .m b{display:block;font-size:10px;letter-spacing:1px;padding-left:5px}
-  .mfs .m .f{font-size:12px;font-weight:500}
-  .b-bkash{color:#E2136E}.b-nagad{color:#EC1C24}.b-rocket{color:#8C3494}
-  .terms{margin-top:12px}
-  .terms .f{font-size:11.5px;color:var(--muted)}
-
-  /* Footer */
-  .spacer{flex:1;min-height:10px}
-  .foot{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:end;margin-top:14px}
-  .thanks{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--rose-dk)}
-  .sign{position:relative;text-align:center;min-height:150px;padding-bottom:14px;display:flex;flex-direction:column;justify-content:flex-end}
-  .sign .sig-img{max-height:62px;max-width:190px;margin:0 auto -4px;display:block;position:relative;z-index:2}
-  .sign .line{border-top:1.5px solid var(--ink);margin:4px 20px 3px}
-  .sign .f{text-align:center;font-size:12.5px}
-  .sign .sig-name{font-weight:600}
-  .sign .sig-role{color:var(--muted);font-size:11.5px}
-  .seal{position:absolute;width:128px;height:128px;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-12deg);mix-blend-mode:multiply;z-index:3;pointer-events:none}
-  .seal img,.seal svg{width:100%;height:100%;object-fit:contain}
-  .bottom-bar{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.3px;gap:10px;flex-wrap:wrap}
-
-  .status-stamp{position:absolute;left:-4%;top:calc(100% + 4px);width:180px;transform:rotate(-14deg);mix-blend-mode:multiply;pointer-events:none;z-index:4}
+  .status-stamp{position:absolute;right:4%;top:calc(100% + 2px);width:150px;transform:rotate(-10deg);mix-blend-mode:multiply;pointer-events:none;z-index:4}
   .hidden{display:none!important}
   body[data-mode=sell] .cargo-only, body[data-mode=cargo] .sell-only{display:none!important}
   .mode-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#2B2524;border-radius:12px;padding:4px;width:100%}
   .mode-seg button{border:0;background:transparent;color:#CDBFB9;padding:10px 4px;border-radius:9px;cursor:pointer;font-weight:500;font-size:13px;line-height:1.25}
   .mode-seg button small{display:block;font-size:10px;opacity:.75;font-weight:400}
-  .mode-seg button.on{background:linear-gradient(135deg,#C99581,#A26C57);color:#fff}
-  .kicker{display:inline-block;background:var(--ink);color:#fff;font-size:9.5px;letter-spacing:2.2px;padding:4px 10px;border-radius:20px;margin-bottom:6px;font-weight:500}
-  .kicker b{color:var(--rose-lt);font-weight:600}
-  .cg{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;font-size:12px}
-  .cg .k{color:var(--muted);padding-left:5px;white-space:nowrap;font-size:11.5px}
-  .cg .f{font-size:12.5px;font-weight:500;padding:1px 4px}
-  .cg .auto{padding:1px 5px;font-weight:600}
-  .kpis{display:grid;grid-template-columns:1fr 1.55fr 1fr 1.1fr;gap:8px;margin-top:12px}
-  .kpi{border:1px solid var(--line);border-radius:10px;padding:7px 8px 6px;background:#fff;min-width:0}
-  .kpi .lb{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose-dk);font-weight:600;padding-left:4px}
-  .kpi .f{font-size:13px;font-weight:600;padding:1px 4px}
-  .kpi .v{font-size:15px;font-weight:700;padding:2px 4px 0;white-space:nowrap}
-  .kpi.dark{background:var(--ink);border-color:var(--ink)}
-  .kpi.dark .lb{color:var(--rose-lt)}.kpi.dark .v{color:#fff}
-  .kpi .range{display:flex;align-items:center;gap:2px}
-  .kpi .range .f{min-width:0;flex:1}
-  .kpi .range span{color:var(--rose);font-weight:700}
-  .c-wt{width:100px;white-space:nowrap}
+  .mode-seg button.on{background:linear-gradient(135deg,#D7263D,#A00D24);color:#fff}
 
   /* ---------- Responsive ---------- */
   @media screen and (max-width:980px){
@@ -197,47 +219,25 @@
   }
   @media screen and (max-width:760px){
     body:not(.force-a4) .sheet{width:100%;min-height:auto;padding:22px 14px}
-    body:not(.force-a4) .head,body:not(.force-a4) .parties,body:not(.force-a4) .summary,body:not(.force-a4) .foot{grid-template-columns:1fr}
-    body:not(.force-a4) .title-box{text-align:left}
-    body:not(.force-a4) .inv-title{text-align:left;font-size:36px}
+    body:not(.force-a4) .parties,body:not(.force-a4) .summary,body:not(.force-a4) .foot{grid-template-columns:1fr;gap:16px}
+    body:not(.force-a4) .head{flex-direction:column}
+    body:not(.force-a4) .title-box,body:not(.force-a4) .inv-title{text-align:left}
+    body:not(.force-a4) .inv-no{justify-content:flex-start}
+    body:not(.force-a4) .due{flex-direction:column;align-items:flex-start}
+    body:not(.force-a4) .due .sub{text-align:left}
     body:not(.force-a4) .items-wrap{overflow-x:auto}
-    body:not(.force-a4) table.items{min-width:560px}
+    body:not(.force-a4) table.items{min-width:540px}
     body:not(.force-a4) .kpis{grid-template-columns:1fr 1fr}
+    body:not(.force-a4) .kpi{border-left:0;border-top:1px solid var(--line)}
     body:not(.force-a4) .kpi.wide{grid-column:1 / -1}
-    body:not(.force-a4) .status-stamp{left:auto;right:4%;width:160px}
   }
   body.force-a4 .stage{overflow:visible}
-  body.force-a4 .kpis{margin-top:9px}
   body.force-a4 input[type=date]::-webkit-calendar-picker-indicator{display:none}
   /* compact print layout (applied while measuring and while printing) */
   body.force-a4 .sheet .no-print,body.force-a4 .sheet .is-empty,body.force-a4 .sheet .c-del{display:none!important}
   body.force-a4 .sheet .f::placeholder{color:transparent}
-  body.force-a4 .logo{width:104px;height:80px}
-  body.force-a4 .co-name{font-size:25px}
-  body.force-a4 .co-line{font-size:11.5px}
-  body.force-a4 .co-line .f,body.force-a4 .client .f,body.force-a4 .ship-box .f{line-height:1.3;padding-top:0;padding-bottom:0}
-  body.force-a4 .socials{margin-top:4px}
-  body.force-a4 .inv-title{font-size:38px}
-  body.force-a4 .meta{margin-top:6px}
-  body.force-a4 .meta td{padding:1px 0}
-  body.force-a4 .divider{margin:10px 0 9px}
-  body.force-a4 .client-name{font-size:14.5px}
-  body.force-a4 .ship-box{padding:8px 10px}
-  body.force-a4 .items-wrap{margin-top:10px}
-  body.force-a4 table.items thead th{padding:7px 8px}
-  body.force-a4 table.items td{padding:3px 4px}
-  body.force-a4 table.items td.idx,body.force-a4 table.items td.amt{padding-top:5px}
-  body.force-a4 .summary{margin-top:10px;gap:20px}
-  body.force-a4 .summary.has-stamp{margin-bottom:58px}
-  body.force-a4 .status-stamp{width:160px}
-  body.force-a4 .totals td{padding:3px 6px}
-  body.force-a4 .totals tr.grand td{padding:8px}
-  body.force-a4 .pay-grid .f{line-height:1.3}
-  body.force-a4 .mfs{margin-top:5px}
-  body.force-a4 .terms{margin-top:7px}
-  body.force-a4 .foot{margin-top:6px}
-  body.force-a4 .sign{min-height:118px}
-  body.force-a4 .bottom-bar{margin-top:8px;padding-top:6px}
+  body.force-a4 .sheet{box-shadow:none;border-radius:0}
+  body.force-a4 .f{line-height:1.38}
 
   /* ---------- PRINT / PDF ---------- */
   @media print{
@@ -247,7 +247,7 @@
     .no-print,.panel,.add-item,.del,.c-del,td.c-del{display:none!important}
     .app{display:block}
     .stage{padding:0;display:block;overflow:visible}
-    .sheet{width:210mm;min-height:277mm;margin:0 auto;box-shadow:none;border-radius:0;padding:11mm 13mm 8mm}
+    .sheet{width:210mm;min-height:277mm;margin:0 auto;box-shadow:none;border-radius:0;padding:12mm 14mm 8mm}
     .f,.inline-in input,.inline-in select{border-color:transparent!important;background:transparent!important}
     .inline-in select{-webkit-appearance:none;appearance:none;padding:0}
     .f::placeholder{color:transparent!important}
@@ -271,7 +271,7 @@
 
     <div class="row"><div class="mode-seg" id="modeSeg">
       <button data-m="sell">🛍 Product Sale<small>Beauty products invoice</small></button>
-      <button data-m="cargo">✈ Cargo Shipment<small>Korea → BD cargo invoice</small></button>
+      <button data-m="cargo">✈ Shipping<small>Korea → BD cargo invoice</small></button>
     </div></div>
     <p class="hint">Each type keeps its own invoice, numbering (JR- / JRC-) and terms. Switching never deletes anything.</p>
     <div class="row hidden" id="installRow"><button class="btn" id="installBtn" style="width:100%;border-color:var(--rose)">⬇ Install JR Invoice app</button></div>
@@ -285,13 +285,36 @@
     <p class="hint">Tip: in the print dialog choose “Save as PDF”, paper A4, margins “None/Default”, and enable “Background graphics”.</p>
 
     <div class="group">
+      <h3>Saved Invoices</h3>
+      <div class="sync" id="syncBar"><span class="dot" id="syncDot"></span><span id="syncTxt">Checking…</span><button class="btn sm" id="syncBtn"></button></div>
+      <form class="login hidden" id="loginForm" autocomplete="on">
+        <input type="text" id="loginName" placeholder="Your name (e.g. Junaed)" autocomplete="nickname" maxlength="40">
+        <input type="password" id="loginPass" placeholder="Team password" autocomplete="current-password">
+        <div class="row grid2" style="margin:0"><button class="btn sm" type="submit" style="border-color:var(--rose)">Sign in &amp; sync</button><button class="btn sm" type="button" id="loginCancel">Cancel</button></div>
+        <p class="hint" id="loginMsg" style="margin:0">Both of you use the same team password. All devices then share the same Sale &amp; Shipping folders.</p>
+      </form>
+      <div class="row grid2">
+        <button class="btn sm" id="saveRecBtn" style="border-color:var(--rose)">💾 Save invoice</button>
+        <button class="btn sm" id="backupBtn">⤓ Backup all</button>
+      </div>
+      <div class="seg two" id="folderSeg">
+        <button data-f="sell">🛍 Sale <span id="cntSell"></span></button>
+        <button data-f="cargo">✈ Shipping <span id="cntCargo"></span></button>
+      </div>
+      <div class="row" style="margin-top:8px"><input type="text" id="recSearch" placeholder="Search no. or client…"></div>
+      <div class="recs" id="recList"></div>
+      <label class="btn sm file-btn" style="width:100%;margin-top:6px">⤒ Restore backup<input type="file" id="restoreIn" accept=".json,application/json"></label>
+      <p class="hint">Invoices are saved automatically when you print, and when you start a new one. Sale and Shipping invoices are kept in separate folders.</p>
+    </div>
+
+    <div class="group">
       <h3>Payment Status</h3>
       <div class="seg" id="statusSeg">
         <button data-s="UNPAID">UNPAID</button>
         <button data-s="PARTIAL">PARTIALLY PAID</button>
         <button data-s="PAID">PAID</button>
       </div>
-      <div class="row" style="margin-top:10px"><label class="switch">Show status stamp on invoice<input type="checkbox" id="showStamp"><i></i></label></div>
+      <div class="row" style="margin-top:10px"><label class="switch">Show PAID stamp when paid<input type="checkbox" id="showStamp"><i></i></label></div>
       <div class="row"><label class="lbl">Currency</label>
         <select id="currency">
           <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
@@ -358,81 +381,71 @@
 
       <!-- Header -->
       <section class="head">
-        <div class="brand">
-          <div class="logo" id="logoBox"></div>
-          <div style="flex:1;min-width:0">
-            <input class="f co-name" data-k="coName">
-            <textarea class="f co-tag" data-k="coTagline" rows="1"></textarea>
-            <textarea class="f co-svc" data-k="coServices" rows="1"></textarea>
-            <div class="co-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input class="f" data-k="coAddress"></div>
-            <div class="co-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><input class="f" data-k="coPhone"></div>
-            <div class="co-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="f" data-k="coEmail"></div>
-            <div class="co-line" id="taxLine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span style="padding-left:5px">Tax ID: <span id="taxOut"></span></span></div>
-            <div class="socials">
-              <a id="igLink" target="_blank" rel="noopener"><span class="ic ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><span id="igText"></span></a>
-              <a id="fbLink" target="_blank" rel="noopener"><span class="ic ic-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.6-4h-3.1V9c0-.6.4-1 1-1z"/></svg></span><span id="fbText"></span></a>
-            </div>
-          </div>
-        </div>
-
+        <div class="logo" id="logoBox"></div>
         <div class="title-box">
-          <span class="kicker cargo-only">CARGO SERVICE · <b>KOREA → BANGLADESH</b></span>
+          <span class="kicker sell-only">K-BEAUTY PRODUCTS</span><span class="kicker cargo-only">CARGO SHIPMENT · KOREA → BANGLADESH</span>
           <input class="f inv-title" data-k="invTitle">
-          <table class="meta">
-            <tr><td>Invoice No.</td><td><input class="f" data-k="invNo"></td></tr>
-            <tr><td>Issue Date</td><td><input class="f" type="date" data-k="issueDate"></td></tr>
-            <tr><td>Due Date</td><td><input class="f" type="date" data-k="dueDate"></td></tr>
-            <tr><td>Status</td><td style="text-align:right;padding-right:5px"><span class="pill" id="statusPill"></span></td></tr>
-          </table>
+          <div class="inv-no"><input class="f" data-k="invNo"><span class="pill" id="statusPill"></span></div>
         </div>
       </section>
 
-      <div class="divider"></div>
-
-      <!-- Parties -->
+      <!-- From / Bill to / Details -->
       <section class="parties">
+        <div class="from">
+          <p class="lab">From</p>
+          <input class="f co-name" data-k="coName">
+          <textarea class="f co-tag" data-k="coTagline" rows="2"></textarea>
+          <input class="f" data-k="coAddress">
+          <input class="f" data-k="coPhone">
+          <input class="f" data-k="coEmail">
+          <div class="tax" id="taxLine">Tax ID: <span id="taxOut"></span></div>
+        </div>
         <div class="client">
-          <p class="cap">Bill To</p>
+          <p class="lab">Bill to</p>
           <input class="f client-name" data-k="clientName" placeholder="Client / Business Name">
           <textarea class="f" data-k="clientAddress" rows="1" placeholder="Business address"></textarea>
           <input class="f" data-k="clientEmail" placeholder="client@email.com">
           <input class="f" data-k="clientPhone" placeholder="+880 1XXX-XXXXXX">
         </div>
-        <div class="ship-box cargo-only">
-          <p class="cap" style="margin-left:5px">Shipment Details</p>
-          <div class="cg">
-            <span class="k">Route</span><input class="f" data-k="cRoute">
-            <span class="k">Service</span><input class="f" data-k="cService">
-            <span class="k" data-hide-wrap="cAwb">Tracking / AWB</span><input class="f" data-k="cAwb" placeholder="Add tracking no.">
-            <span class="k">Packages</span><span class="auto" id="cPkgs"></span>
+        <div class="details">
+          <p class="lab">Details</p>
+          <div class="dl">
+            <span class="k">Issue date</span><input class="f" type="date" data-k="issueDate">
+            <span class="k">Due date</span><input class="f" type="date" data-k="dueDate">
+            <span class="k cargo-only">Route</span><textarea class="f cargo-only" data-k="cRoute" rows="1"></textarea>
+            <span class="k cargo-only">Service</span><textarea class="f cargo-only" data-k="cService" rows="1"></textarea>
+            <span class="k cargo-only" data-hide-wrap="cAwb">Tracking / AWB</span><input class="f cargo-only" data-k="cAwb" placeholder="Add tracking no.">
           </div>
         </div>
-        <div class="ship-box sell-only">
-          <p class="cap" style="margin-left:5px">Shipment / Order Info</p>
-          <textarea class="f" data-k="shipInfo" rows="1" placeholder="e.g. Shipping: Busan → Dhaka (Air Cargo) · Tracking: —"></textarea>
-        </div>
+      </section>
+
+      <!-- Amount due -->
+      <section class="due" id="dueBox">
+        <div><div class="dl2" id="dueLbl">Amount due</div><div class="amt" id="dueAmt"></div></div>
+        <div class="sub" id="dueSub"></div>
       </section>
 
       <!-- Cargo key facts -->
       <section class="kpis cargo-only">
-        <div class="kpi"><div class="lb">Products Received</div><input class="f" type="date" data-k="cRecv"></div>
-        <div class="kpi wide"><div class="lb">Expected Shipping Date</div>
+        <div class="kpi"><div class="lb">Products received</div><input class="f" type="date" data-k="cRecv"></div>
+        <div class="kpi wide"><div class="lb">Expected shipping</div>
           <div class="range"><input class="f" type="date" data-k="cFrom"><span>→</span><input class="f" type="date" data-k="cTo"></div></div>
-        <div class="kpi"><div class="lb">Total Weight</div><div class="v" id="kWeight"></div></div>
-        <div class="kpi dark"><div class="lb">Total Amount</div><div class="v" id="kTotal"></div></div>
+        <div class="kpi"><div class="lb">Total weight</div><div class="v" id="kWeight"></div></div>
+        <div class="kpi"><div class="lb">Packages</div><div class="v" id="cPkgs"></div></div>
+        <span id="kTotal" hidden></span>
       </section>
 
       <!-- Items -->
       <section class="items-wrap">
         <table class="items">
           <thead><tr>
-            <th style="text-align:center">#</th>
-            <th>Item Description</th>
+            <th>#</th>
+            <th>Description</th>
             <th class="r c-qty"><span class="sell-only">Qty</span><span class="cargo-only">Pcs/Ctn</span></th>
             <th class="r c-wt cargo-only">Weight (kg)</th>
             <th class="r c-price"><span class="sell-only">Unit Price</span><span class="cargo-only">Rate / kg</span></th>
             <th class="r c-amt last" id="amtHead">Amount</th>
-            <th class="c-del no-print" style="background:transparent"></th>
+            <th class="c-del no-print" style="border-bottom:0"></th>
           </tr></thead>
           <tbody id="itemBody"></tbody>
         </table>
@@ -473,7 +486,7 @@
               <span class="inline-in"><input type="number" min="0" step="any" data-k="tax">%</span></td><td id="tTax"></td></tr>
             <tr id="shipRow"><td class="lbl"><span class="sell-only">Shipping / Handling</span><span class="cargo-only">Customs / Handling</span>
               <span class="inline-in"><input type="number" min="0" step="any" data-k="shipping" style="width:80px"></span></td><td id="tShip"></td></tr>
-            <tr class="grand"><td>GRAND TOTAL</td><td id="tTotal"></td></tr>
+            <tr class="grand"><td>Total</td><td id="tTotal"></td></tr>
             <tr id="paidRow"><td class="lbl">Amount Paid
               <span class="inline-in" id="paidIn"><input type="number" min="0" step="any" data-k="paid" style="width:90px"></span></td><td id="tPaid"></td></tr>
             <tr class="bal"><td>Balance Due</td><td id="tBal"></td></tr>
@@ -499,7 +512,12 @@
         </div>
       </section>
       <div class="bottom-bar">
-        <span id="bbLeft"></span><span>This is a computer-generated invoice.</span><span id="bbRight"></span>
+        <span><span id="bbLeft"></span> · This is a computer-generated invoice.</span>
+        <div class="socials">
+          <a id="igLink" target="_blank" rel="noopener"><span class="ic ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><span id="igText"></span></a>
+          <a id="fbLink" target="_blank" rel="noopener"><span class="ic ic-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.6-4h-3.1V9c0-.6.4-1 1-1z"/></svg></span><span id="fbText"></span></a>
+        </div>
+        <span id="bbRight" hidden></span>
       </div>
     </div>
   </main>
@@ -526,7 +544,7 @@
 
   const COMPANY_DEFAULTS = {
     coName:'JR International',
-    coTagline:'Your Trusted Bridge to Authentic K-Beauty',
+    coTagline:'K-Beauty Sales\nKorea → Bangladesh Shipping',
     coServices:'Wholesale · Retail · Direct Sourcing · Korea → Bangladesh Shipping',
     coAddress:'Busan, South Korea',
     coPhone:'+82 1029387183',
@@ -536,7 +554,7 @@
     fbUrl:'https://www.facebook.com/share/19TrizMhWa/',
     fbLabel:'JR International',
     taxId:'',
-    invTitle:'INVOICE',
+    invTitle:'SALES INVOICE',
     bankName:'', bankAccName:'', bankAccNo:'', bankBranch:'',
     bkash:'', nagad:'', rocket:'',
     terms:'Payment is due by the due date shown above. Please use the invoice number as your payment reference. Goods once sold are non-returnable unless damaged in transit (report within 48 hours of delivery with photos).',
@@ -557,8 +575,8 @@
     'paid','discount','discType','tax','shipping','terms','coTagline','coServices','thanks','footNote',
     'cRoute','cService','cAwb','cRecv','cFrom','cTo'];
   const CARGO_DEFAULTS = {
-    invTitle:'INVOICE',
-    coTagline:'Korea to Bangladesh Cargo — Safe, Swift & Trusted',
+    invTitle:'SHIPPING INVOICE',
+    coTagline:'K-Beauty Sales\nKorea → Bangladesh Shipping',
     coServices:'Air Cargo · Busan → Dhaka · Door-to-Door Delivery · Customs Support',
     cRoute:'Busan, Korea → Dhaka, Bangladesh', cService:'Air Cargo · Door-to-Door',
     terms:'Charges are based on actual or volumetric weight (whichever is higher), measured at our Busan warehouse. Shipping dates are estimates and may shift with airline schedules or customs clearance. Prohibited, flammable and restricted items are not accepted. Please check your parcels on delivery and report any issue within 24 hours.',
@@ -610,6 +628,12 @@
     const OLD_FN = 'Your parcels, our priority — from Busan to your doorstep.';
     if (f.footNote === OLD_FN) f.footNote = CARGO_DEFAULTS.footNote;
     const sc = state.saved.cargo; if (sc && sc.fields && sc.fields.footNote === OLD_FN) sc.fields.footNote = CARGO_DEFAULTS.footNote;
+    // short one-line tagline + typed titles (v3)
+    const OLD_TAGS = ['Your Trusted Bridge to Authentic K-Beauty', 'Korea to Bangladesh Cargo — Safe, Swift & Trusted', 'K-Beauty Sales & Korea → BD Shipping'];
+    const fix = (o, m) => { if (!o) return;
+      if (!o.coTagline || OLD_TAGS.includes(o.coTagline)) o.coTagline = COMPANY_DEFAULTS.coTagline;
+      if (!o.invTitle || o.invTitle === 'INVOICE') o.invTitle = m === 'cargo' ? 'SHIPPING INVOICE' : 'SALES INVOICE'; };
+    fix(f, state.mode); fix(state.saved.sell && state.saved.sell.fields, 'sell'); fix(state.saved.cargo && state.saved.cargo.fields, 'cargo');
   })();
   const save = () => { store.set(LS_KEY, JSON.stringify(state)); };
   const getImg = k => store.get(LS_IMG+k) || '';
@@ -715,6 +739,7 @@
       // keep twin inputs (panel/sheet) in sync
       fieldEls().forEach(o => { if (o!==el && o.dataset.k===el.dataset.k) o.value = el.value; });
       grow(el); refresh(); save();
+      if (PROFILE_KEYS.includes(el.dataset.k)) profileChanged();
     }
   });
   document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.k){ state.fields[e.target.dataset.k]=e.target.value; refresh(); save(); } });
@@ -772,7 +797,7 @@
     const taxable = sub - disc;
     const tax = taxable*num(f.tax)/100;
     const ship = num(f.shipping);
-    const total = taxable + tax + ship;
+    const total = taxable + tax + ship; lastTotal = total;
     const paid = s.status==='PAID' ? total : s.status==='PARTIAL' ? Math.min(num(f.paid), total) : 0;
     const bal = Math.max(total - paid, 0);
 
@@ -800,10 +825,25 @@
     pill.textContent = s.status==='PARTIAL' ? 'PARTIALLY PAID' : s.status;
     pill.style.background = colors[s.status];
     $$('#statusSeg button').forEach(b => b.classList.toggle('on', b.dataset.s===s.status));
+    const stampOn = s.showStamp && s.status === 'PAID';
     const stamp = $('#stampBox');
-    stamp.innerHTML = s.showStamp ? stampSVG(s.status) : '';
-    stamp.classList.toggle('hidden', !s.showStamp);
-    $('.summary').classList.toggle('has-stamp', !!s.showStamp);
+    stamp.innerHTML = stampOn ? stampSVG(s.status) : '';
+    stamp.classList.toggle('hidden', !stampOn);
+    $('.summary').classList.toggle('has-stamp', stampOn);
+
+    // amount-due banner
+    const fd = d => { if (!d) return ''; const x = new Date(d + 'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); };
+    const box = $('#dueBox'); box.classList.toggle('paid', s.status==='PAID'); box.classList.toggle('partial', s.status==='PARTIAL');
+    if (s.status === 'PAID'){
+      $('#dueLbl').textContent = 'Paid in full'; $('#dueAmt').textContent = fmt(total);
+      $('#dueSub').innerHTML = s.paidOn ? `Paid on <b>${fd(s.paidOn)}</b><br>Thank you!` : 'Thank you!';
+    } else if (s.status === 'PARTIAL'){
+      $('#dueLbl').textContent = 'Balance due'; $('#dueAmt').textContent = fmt(bal);
+      $('#dueSub').innerHTML = `${fmt(paid)} received of <b>${fmt(total)}</b>` + (f.dueDate ? `<br>Due by <b>${fd(f.dueDate)}</b>` : '');
+    } else {
+      $('#dueLbl').textContent = 'Amount due'; $('#dueAmt').textContent = fmt(total);
+      $('#dueSub').innerHTML = f.dueDate ? `Due by <b>${fd(f.dueDate)}</b>` : '';
+    }
 
     // header extras
     $('#taxOut').textContent = f.taxId || '';
@@ -862,7 +902,7 @@
     state.items = d.items;
     state.settings.status = d.status || 'UNPAID'; state.settings.paidOn = d.paidOn || '';
     if (!store.get(cntKey())) setCounter(1);
-    applyMode(); loadFields(); renderItems(); refresh(); save();
+    applyMode(); loadFields(); renderItems(); refresh(); save(); folder = m; renderRecs && renderRecs();
     window.scrollTo({top:0, behavior:'smooth'});
   }
   $$('#modeSeg button').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.m)));
@@ -900,19 +940,227 @@
   $('#sigUp').addEventListener('change', e => readImage(e.target.files[0], 600, d => { setImg('sig', d); state.settings.showSig=true; loadSettings(); refresh(); save(); e.target.value=''; }));
   $('#sigClear').addEventListener('click', () => { setImg('sig',''); refresh(); });
 
+  /* ---------- Saved invoices (two folders) ---------- */
+  const LS_REC = 'jrinv_records_v1';
+  let recs; try { recs = JSON.parse(store.get(LS_REC)) || {}; } catch(e){ recs = {}; }
+  recs.sell = recs.sell || {}; recs.cargo = recs.cargo || {}; recs._del = recs._del || {sell:{}, cargo:{}};
+  let folder = state.mode, lastTotal = 0;
+  const saveRecs = () => store.set(LS_REC, JSON.stringify(recs));
+  const hasContent = () => String(state.fields.clientName||'').trim() || state.items.some(it => String(it.d||'').trim() && num(it.p) > 0);
+  function saveRecord(silent){
+    const no = String(state.fields.invNo || '').trim();
+    if (!no || !hasContent()) { if (!silent) alert('Add a client or an item before saving.'); return false; }
+    recs[state.mode][no] = { invNo:no, client: state.fields.clientName || '', issueDate: state.fields.issueDate || '',
+      total: lastTotal, currency: state.settings.currency, status: state.settings.status, savedAt: Date.now(), updatedAt: Date.now(), dirty: true, synced: !!(recs[state.mode][no] && recs[state.mode][no].synced),
+      doc: JSON.parse(JSON.stringify(snapshot())) };
+    delete recs._del[state.mode][no];
+    saveRecs(); folder = state.mode; renderRecs(); sync();
+    if (!silent){ const b = $('#saveRecBtn'), t = b.textContent; b.textContent = '✓ Saved'; setTimeout(() => b.textContent = t, 1200); }
+    return true;
+  }
+  function openRecord(m, no){
+    const r = recs[m][no]; if (!r) return;
+    if (state.mode !== m) { state.saved[state.mode] = snapshot(); state.mode = m; }
+    const d = JSON.parse(JSON.stringify(r.doc));
+    Object.assign(state.fields, d.fields); state.items = d.items && d.items.length ? d.items : [{d:'',q:1,w:'',p:''}];
+    state.settings.status = d.status || 'UNPAID'; state.settings.paidOn = d.paidOn || '';
+    applyMode(); loadFields(); renderItems(); refresh(); save(); renderRecs();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function renderRecs(){
+    $('#cntSell').textContent = `(${Object.keys(recs.sell).length})`;
+    $('#cntCargo').textContent = `(${Object.keys(recs.cargo).length})`;
+    $$('#folderSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === folder));
+    const q = ($('#recSearch').value || '').toLowerCase().trim();
+    const list = Object.values(recs[folder]).filter(r => !q || (r.invNo + ' ' + r.client).toLowerCase().includes(q))
+      .sort((a,b) => (b.issueDate||'').localeCompare(a.issueDate||'') || b.savedAt - a.savedAt);
+    const box = $('#recList'); box.innerHTML = '';
+    if (!list.length){ box.innerHTML = `<div class="empty">${q ? 'No match.' : 'No saved ' + (folder==='cargo' ? 'shipping' : 'sale') + ' invoices yet.'}</div>`; return; }
+    const col = {UNPAID:'#FF6B7D', PARTIAL:'#FBBF24', PAID:'#34D399'};
+    list.forEach(r => {
+      const el = document.createElement('div');
+      el.className = 'rec' + (state.mode === folder && r.invNo === state.fields.invNo ? ' cur' : '');
+      const sym = (CUR[r.currency]||CUR.BDT).s;
+      el.innerHTML = `<span class="no"></span><span class="amt"></span><span class="cl"></span><span class="st"></span>
+        <div class="acts"><button class="op">Open</button><button class="del-r">Delete</button></div>`;
+      el.querySelector('.no').textContent = r.invNo;
+      el.querySelector('.amt').textContent = sym + ' ' + Number(r.total||0).toLocaleString('en-US', {maximumFractionDigits:2});
+      el.querySelector('.cl').textContent = (r.client || '—') + (r.issueDate ? ' · ' + r.issueDate : '');
+      const st = el.querySelector('.st'); st.textContent = r.status === 'PARTIAL' ? 'PARTIAL' : r.status; st.style.color = col[r.status] || '#ccc';
+      el.querySelector('.op').addEventListener('click', e => { e.stopPropagation(); openRecord(folder, r.invNo); });
+      el.querySelector('.del-r').addEventListener('click', e => { e.stopPropagation();
+        if (confirm(`Delete ${r.invNo} from the ${folder==='cargo'?'Shipping':'Sale'} folder? This can't be undone.`)) { delete recs[folder][r.invNo]; recs._del[folder][r.invNo] = Date.now(); saveRecs(); renderRecs(); sync(); } });
+      el.addEventListener('click', () => openRecord(folder, r.invNo));
+      box.appendChild(el);
+    });
+  }
+  $$('#folderSeg button').forEach(b => b.addEventListener('click', () => { folder = b.dataset.f; renderRecs(); }));
+  $('#recSearch').addEventListener('input', renderRecs);
+  $('#saveRecBtn').addEventListener('click', () => saveRecord(false));
+  $('#backupBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({type:'jr-invoice-records', exportedAt:new Date().toISOString(), sale: recs.sell, shipping: recs.cargo}, (k, v) => (k === 'dirty' || k === 'synced') ? undefined : v, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `JR-Invoices-Backup-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $('#restoreIn').addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => { try {
+      const d = JSON.parse(ev.target.result); if (d.type !== 'jr-invoice-records') throw 0;
+      const mark = o => Object.values(o || {}).forEach(r => { r.dirty = true; r.updatedAt = r.updatedAt || r.savedAt || Date.now(); });
+      mark(d.sale); mark(d.shipping); Object.assign(recs.sell, d.sale || {}); Object.assign(recs.cargo, d.shipping || {}); saveRecs(); renderRecs(); sync();
+      alert(`Restored ${Object.keys(d.sale||{}).length} sale and ${Object.keys(d.shipping||{}).length} shipping invoices.`);
+    } catch(err){ alert('That file is not a JR invoice backup.'); } };
+    r.readAsText(file); e.target.value = '';
+  });
+
+  /* ---------- Cloud sync (Cloudflare) ---------- */
+  const LS_AUTH = 'jrinv_auth_v1', LS_PROF = 'jrinv_profile_meta_v1';
+  const PROFILE_KEYS = ['coName','coAddress','coPhone','coEmail','taxId','igUrl','igLabel','fbUrl','fbLabel',
+    'bankName','bankAccName','bankAccNo','bankBranch','bkash','nagad','rocket','sigName','sigTitle'];
+  const isWeb = location.protocol === 'https:' || location.protocol === 'http:';
+  let auth = null; try { auth = JSON.parse(store.get(LS_AUTH)); } catch(e){}
+  let prof = { at: 0, dirty: false }; try { prof = JSON.parse(store.get(LS_PROF)) || prof; } catch(e){}
+  const saveProf = () => store.set(LS_PROF, JSON.stringify(prof));
+  let syncState = 'idle', lastSync = 0, syncMsg = '';
+
+  async function api(method, path, body){
+    const r = await fetch('/api/' + path, { method, cache: 'no-store',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + ((auth && auth.token) || '') },
+      body: body ? JSON.stringify(body) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== 'login') { auth = null; store.del(LS_AUTH); const e = new Error('auth'); e.code = 'auth'; throw e; }
+    if (!r.ok) { const e = new Error(d.error || ('http ' + r.status)); e.code = d.error || 'http'; throw e; }
+    return d;
+  }
+  function setSync(st, msg){ syncState = st; syncMsg = msg || ''; renderSync(); }
+  function renderSync(){
+    const bar = $('#syncBar'), txt = $('#syncTxt'), btn = $('#syncBtn');
+    bar.className = 'sync'; btn.classList.remove('hidden');
+    const t = lastSync ? new Date(lastSync).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
+    if (!isWeb){ txt.textContent = 'Open the online app to sync between devices.'; btn.classList.add('hidden'); return; }
+    if (!auth){ bar.classList.add('warn'); txt.textContent = 'Not synced — saved on this device only'; btn.textContent = 'Sign in'; return; }
+    btn.textContent = 'Sign out';
+    if (syncState === 'busy'){ bar.classList.add('busy'); txt.textContent = 'Syncing…'; return; }
+    if (syncState === 'offline'){ bar.classList.add('busy'); txt.textContent = 'Offline — will sync when back online'; return; }
+    if (syncState === 'not_configured'){ bar.classList.add('warn'); txt.textContent = 'Cloud not set up yet (team password missing)'; return; }
+    if (syncState === 'error'){ bar.classList.add('warn'); txt.textContent = 'Sync problem — will retry' + (syncMsg ? ' (' + syncMsg + ')' : ''); return; }
+    bar.classList.add('ok'); txt.textContent = `Synced${auth.name ? ' · ' + auth.name : ''}${t ? ' · ' + t : ''}`;
+  }
+  const profileFields = () => { const o = {}; PROFILE_KEYS.forEach(k => o[k] = state.fields[k] ?? ''); return o; };
+  let profTimer = null;
+  function profileChanged(){ prof.at = Date.now(); prof.dirty = true; saveProf(); clearTimeout(profTimer); profTimer = setTimeout(sync, 1500); }
+
+  let syncing = false, again = false;
+  async function sync(){
+    if (!auth || !isWeb){ renderSync(); return; }
+    if (!navigator.onLine){ setSync('offline'); return; }
+    if (syncing){ again = true; return; }
+    syncing = true; setSync('busy');
+    try {
+      // 1) invoices made on this device before they ever reached the cloud: if another device already
+      //    used the same number for a different invoice, give this one the next free number
+      const pre = await api('GET', 'all'); let renamed = [];
+      for (const m of ['sell', 'cargo']){
+        for (const [no, r] of Object.entries(recs[m])){
+          const other = pre.records[m][no];
+          if (!r.dirty || r.synced || !other) continue;
+          const same = (other.client || '') === (r.client || '') && Math.abs((other.total || 0) - (r.total || 0)) < 0.01;
+          if (same) continue;
+          const { n } = await api('POST', 'next/' + m);
+          const nn = makeNo(n, m);
+          r.invNo = nn; if (r.doc && r.doc.fields) r.doc.fields.invNo = nn;
+          recs[m][nn] = r; delete recs[m][no]; renamed.push(`${no} → ${nn}`);
+          if (state.mode === m && state.fields.invNo === no){ state.fields.invNo = nn; loadFields(); save(); }
+          if (state.saved && state.saved[m] && state.saved[m].fields && state.saved[m].fields.invNo === no) state.saved[m].fields.invNo = nn;
+        }
+      }
+      if (renamed.length) setTimeout(() => alert('These invoice numbers were already used on another device, so they were renumbered:\n' + renamed.join('\n')), 50);
+      // 2) push local changes
+      for (const m of ['sell', 'cargo']){
+        for (const [no, r] of Object.entries(recs[m])) if (r.dirty){
+          const { dirty, ...clean } = r;
+          delete clean.synced; await api('PUT', `records/${m}/${encodeURIComponent(no)}`, clean); r.dirty = false; r.synced = true;
+        }
+        for (const [no, at] of Object.entries(recs._del[m])){
+          await api('DELETE', `records/${m}/${encodeURIComponent(no)}?at=${at}`); delete recs._del[m][no];
+        }
+      }
+      saveRecs();
+      if (prof.dirty){ await api('PUT', 'profile', { fields: profileFields(), updatedAt: prof.at }); prof.dirty = false; saveProf(); }
+      const d = await api('GET', 'all');
+      for (const m of ['sell', 'cargo']){
+        for (const no of Object.keys(recs[m])) if (!recs[m][no].dirty && !d.records[m][no]) delete recs[m][no];
+        for (const [no, r] of Object.entries(d.records[m])){
+          const loc = recs[m][no];
+          if (!loc || !loc.dirty || (loc.updatedAt || 0) <= (r.updatedAt || 0)) recs[m][no] = { ...r, dirty: false, synced: true };
+        }
+        const k = LS_CNT + (m === 'cargo' ? '_cargo' : '');
+        if ((d.counters[m] || 0) > (+store.get(k) || 0)) store.set(k, d.counters[m]);
+      }
+      if (d.profile && d.profile.updatedAt > prof.at){
+        Object.assign(state.fields, d.profile.fields); prof.at = d.profile.updatedAt; saveProf();
+        loadFields(); refresh(); save();
+      } else if (!d.profile){ prof.at = prof.at || Date.now(); prof.dirty = true; saveProf(); again = true; }
+      saveRecs(); renderRecs(); lastSync = Date.now(); setSync('ok');
+    } catch(e){
+      setSync(e.code === 'auth' ? 'idle' : e.code === 'not_configured' ? 'not_configured' : (navigator.onLine ? 'error' : 'offline'), e.code === 'http' ? '' : '');
+    } finally {
+      syncing = false;
+      if (again){ again = false; setTimeout(sync, 400); }
+    }
+  }
+
+  // sign in / out
+  $('#syncBtn').addEventListener('click', () => {
+    if (auth){
+      if (!confirm('Sign out of sync on this device? Your saved invoices stay here.')) return;
+      auth = null; store.del(LS_AUTH); setSync('idle'); return;
+    }
+    $('#loginForm').classList.remove('hidden'); $('#loginMsg').textContent = 'Both of you use the same team password. All devices then share the same Sale & Shipping folders.';
+    $('#loginName').focus();
+  });
+  $('#loginCancel').addEventListener('click', () => $('#loginForm').classList.add('hidden'));
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#loginMsg'); msg.textContent = 'Signing in…';
+    try {
+      const d = await api('POST', 'login', { name: $('#loginName').value, password: $('#loginPass').value });
+      auth = { token: d.token, name: d.name }; store.set(LS_AUTH, JSON.stringify(auth));
+      $('#loginPass').value = ''; $('#loginForm').classList.add('hidden');
+      // upload everything already saved on this device
+      ['sell','cargo'].forEach(m => Object.values(recs[m]).forEach(r => { r.dirty = true; r.updatedAt = r.updatedAt || r.savedAt || Date.now(); }));
+      saveRecs(); sync();
+    } catch(err){
+      msg.textContent = err.code === 'wrong_password' ? 'Wrong password. Try again.'
+        : err.code === 'locked' ? 'Too many wrong tries. Wait 15 minutes.'
+        : err.code === 'not_configured' ? 'The team password is not set in Cloudflare yet.'
+        : 'Could not reach the server. Check your internet.';
+    }
+  });
+  window.addEventListener('online', () => sync());
+  window.addEventListener('offline', () => auth && setSync('offline'));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+  setInterval(() => { if (document.visibilityState === 'visible') sync(); }, 60000);
+
   /* ---------- Invoice actions ---------- */
   function nextNumber(){ const n = counter()+1; setCounter(n); return n; }
-  $('#newBtn').addEventListener('click', () => {
-    if (!confirm('Start a new blank invoice? Client details and items will be cleared (company & payment info are kept).')) return;
-    const n = nextNumber();
+  async function nextShared(){
+    if (auth && isWeb) { try { const d = await api('POST', 'next/' + state.mode); if (d.n > counter()) setCounter(d.n); return d.n; } catch(e){} }
+    return nextNumber();
+  }
+  $('#newBtn').addEventListener('click', async () => {
+    if (!confirm('Start a new blank invoice? The current one is saved in its folder first.')) return;
+    saveRecord(true);
+    const n = await nextShared();
     Object.assign(state.fields, freshInvoice(n, state.mode));
     if (state.mode === 'cargo') Object.assign(state.fields, {cRecv:today()});
     state.items = [{d:'',q:1,w:'',p:''}];
     Object.assign(state.settings, {status:'UNPAID', paidOn:''});
     loadFields(); renderItems(); refresh(); save();
   });
-  $('#dupBtn').addEventListener('click', () => {
-    const n = nextNumber();
+  $('#dupBtn').addEventListener('click', async () => {
+    saveRecord(true);
+    const n = await nextShared();
     Object.assign(state.fields, { invNo:makeNo(n), issueDate:today(), dueDate:addDays(today(),7), paid:0 });
     Object.assign(state.settings, {status:'UNPAID', paidOn:''});
     loadFields(); refresh(); save();
@@ -945,7 +1193,7 @@
   function fitToPage(){
     const sh = $('#sheet');
     document.body.classList.add('force-a4');
-    sh.style.zoom = ''; sh.style.width = PAGE_W_MM+'mm'; sh.style.minHeight = '0'; sh.style.padding = '11mm 13mm 8mm';
+    sh.style.zoom = ''; sh.style.width = PAGE_W_MM+'mm'; sh.style.minHeight = '0'; sh.style.padding = '12mm 14mm 8mm';
     $$('textarea').forEach(grow);
     const h = sh.offsetHeight, limit = PAGE_H_MM*PX_PER_MM - 2;
     let z = h > limit ? Math.max(0.55, limit/h) : 1;
@@ -969,7 +1217,7 @@
   let oldTitle = document.title;
   window.addEventListener('beforeprint', () => {
     oldTitle = document.title;
-    document.title = `${state.fields.invNo || 'Invoice'} - ${state.fields.clientName || 'JR International'}`;
+    document.title = `${state.mode === 'cargo' ? 'Shipping' : 'Sales'} Invoice ${state.fields.invNo || ''} - ${state.fields.clientName || 'JR International'}`;
     fitToPage();
   });
   window.addEventListener('afterprint', () => { document.title = oldTitle; unfit(); });
@@ -977,7 +1225,7 @@
   try { matchMedia('print').addEventListener('change', e => { if (!e.matches) unfit(); }); } catch(e){}
   window.addEventListener('focus', () => setTimeout(() => { if (!matchMedia('print').matches) unfit(); }, 400));
   document.addEventListener('pointerdown', () => { if (document.body.classList.contains('force-a4')) unfit(); }, true);
-  $('#printBtn').addEventListener('click', () => { fitToPage(); setTimeout(() => window.print(), 60); });
+  $('#printBtn').addEventListener('click', () => { saveRecord(true); fitToPage(); setTimeout(() => window.print(), 60); });
 
   /* ---------- Installable app ---------- */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -992,6 +1240,7 @@
   window.addEventListener('appinstalled', () => $('#installRow').classList.add('hidden'));
 
   /* ---------- Init ---------- */
+  setTimeout(() => { renderRecs(); renderSync(); sync(); }, 0);
   if (!store.get(cntKey())) setCounter(1);
   applyMode();
   if (!LS) $('#noStoreMsg').classList.remove('hidden');

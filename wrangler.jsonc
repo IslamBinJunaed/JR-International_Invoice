@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config for JR International Invoice.
+  // Deploy command in Cloudflare: npx wrangler deploy
+  "name": "jr-international-invoice",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "DB", "class_name": "InvoiceStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InvoiceStore"] }]
+  // Secret (set in Cloudflare dashboard, never in this file): TEAM_PASSWORD
+}
