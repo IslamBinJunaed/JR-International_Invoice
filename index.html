@@ -383,7 +383,7 @@
       <section class="head">
         <div class="logo" id="logoBox"></div>
         <div class="title-box">
-          <span class="kicker sell-only">K-BEAUTY PRODUCTS</span><span class="kicker cargo-only">CARGO SHIPMENT · KOREA → BANGLADESH</span>
+          <span class="kicker sell-only">K-BEAUTY PRODUCTS</span><span class="kicker cargo-only">CARGO SHIPMENT · KOREA → DHAKA</span>
           <input class="f inv-title" data-k="invTitle">
           <div class="inv-no"><input class="f" data-k="invNo"><span class="pill" id="statusPill"></span></div>
         </div>
@@ -413,7 +413,7 @@
             <span class="k">Issue date</span><input class="f" type="date" data-k="issueDate">
             <span class="k">Due date</span><input class="f" type="date" data-k="dueDate">
             <span class="k cargo-only">Route</span><textarea class="f cargo-only" data-k="cRoute" rows="1"></textarea>
-            <span class="k cargo-only">Service</span><textarea class="f cargo-only" data-k="cService" rows="1"></textarea>
+            <span class="k cargo-only" data-hide-wrap="cService">Service</span><textarea class="f cargo-only" data-k="cService" rows="1" placeholder="(optional)"></textarea>
             <span class="k cargo-only" data-hide-wrap="cAwb">Tracking / AWB</span><input class="f cargo-only" data-k="cAwb" placeholder="Add tracking no.">
           </div>
         </div>
@@ -577,9 +577,9 @@
   const CARGO_DEFAULTS = {
     invTitle:'SHIPPING INVOICE',
     coTagline:'K-Beauty Sales\nKorea → Bangladesh Shipping',
-    coServices:'Air Cargo · Busan → Dhaka · Door-to-Door Delivery · Customs Support',
-    cRoute:'Busan, Korea → Dhaka, Bangladesh', cService:'Air Cargo · Door-to-Door',
-    terms:'Charges are based on actual or volumetric weight (whichever is higher), measured at our Busan warehouse. Shipping dates are estimates and may shift with airline schedules or customs clearance. Prohibited, flammable and restricted items are not accepted. Please check your parcels on delivery and report any issue within 24 hours.',
+    coServices:'Korea → Dhaka Shipping',
+    cRoute:'Korea → Dhaka', cService:'',
+    terms:'Charges are based on actual or volumetric weight (whichever is higher), measured at our Busan warehouse. Shipping dates are estimates and may shift with carrier schedules or customs clearance. Prohibited, flammable and restricted items are not accepted. Please check your parcels on delivery and report any issue within 24 hours.',
     thanks:'Thank you for shipping with us!',
     footNote:'Your parcels, our priority — from Korea to your doorstep.',
     discType:'pct'
@@ -588,7 +588,7 @@
   const freshDoc = m => {
     const n = +store.get(LS_CNT + (m==='cargo' ? '_cargo' : '')) || 1;
     if (m === 'cargo') return {
-      fields: {...CARGO_DEFAULTS, ...freshInvoice(n,'cargo'), cRecv:today(), cFrom:addDays(today(),2), cTo:addDays(today(),5),
+      fields: {...CARGO_DEFAULTS, ...freshInvoice(n,'cargo'), cRecv:today(), cFrom:addDays(today(),14), cTo:addDays(today(),21),
         clientName:'Sample Customer', clientAddress:'Mirpur 10, Dhaka 1216, Bangladesh', clientPhone:'+880 1700-000000'},
       items:[{d:'Cosmetics & skincare (mixed)', q:2, w:18.5, p:1100},{d:'Clothing & accessories', q:1, w:7, p:1100},{d:'', q:'', w:'', p:''}],
       status:'UNPAID', paidOn:''
@@ -634,6 +634,11 @@
       if (!o.coTagline || OLD_TAGS.includes(o.coTagline)) o.coTagline = COMPANY_DEFAULTS.coTagline;
       if (!o.invTitle || o.invTitle === 'INVOICE') o.invTitle = m === 'cargo' ? 'SHIPPING INVOICE' : 'SALES INVOICE'; };
     fix(f, state.mode); fix(state.saved.sell && state.saved.sell.fields, 'sell'); fix(state.saved.cargo && state.saved.cargo.fields, 'cargo');
+    const route = o => { if (!o) return;
+      if (o.cRoute === 'Busan, Korea → Dhaka, Bangladesh') o.cRoute = 'Korea → Dhaka';
+      if (o.cService === 'Air Cargo · Door-to-Door') o.cService = '';
+      if (o.terms && o.terms.includes('airline schedules')) o.terms = o.terms.replace('airline schedules', 'carrier schedules'); };
+    if (state.mode === 'cargo') route(f); route(state.saved.cargo && state.saved.cargo.fields);
   })();
   const save = () => { store.set(LS_KEY, JSON.stringify(state)); };
   const getImg = k => store.get(LS_IMG+k) || '';
@@ -735,6 +740,12 @@
   document.addEventListener('input', e => {
     const el = e.target;
     if (el.dataset && el.dataset.k){
+      if (el.dataset.k === 'cRecv' && el.value){
+        const old = state.fields.cRecv, f = state.fields;
+        const auto = !f.cFrom || !f.cTo || !old || (f.cFrom === addDays(old,14) && f.cTo === addDays(old,21));
+        if (auto){ f.cFrom = addDays(el.value,14); f.cTo = addDays(el.value,21);
+          fieldEls().forEach(o => { if (o.dataset.k === 'cFrom') o.value = f.cFrom; if (o.dataset.k === 'cTo') o.value = f.cTo; }); }
+      }
       state.fields[el.dataset.k] = el.value;
       // keep twin inputs (panel/sheet) in sync
       fieldEls().forEach(o => { if (o!==el && o.dataset.k===el.dataset.k) o.value = el.value; });
@@ -1153,7 +1164,7 @@
     saveRecord(true);
     const n = await nextShared();
     Object.assign(state.fields, freshInvoice(n, state.mode));
-    if (state.mode === 'cargo') Object.assign(state.fields, {cRecv:today()});
+    if (state.mode === 'cargo') Object.assign(state.fields, {cRecv:today(), cFrom:addDays(today(),14), cTo:addDays(today(),21)});
     state.items = [{d:'',q:1,w:'',p:''}];
     Object.assign(state.settings, {status:'UNPAID', paidOn:''});
     loadFields(); renderItems(); refresh(); save();
